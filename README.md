@@ -1,74 +1,170 @@
-quadmatch (Stata)
-Quadratic-match temporal disaggregation for Stata
+# quadmatch (Stata)
 
-quadmatch converts lower-frequency time-series data into higher-frequency series using a quadratic-match temporal disaggregation procedure. It supports sum and average aggregation constraints.
+**Quadratic-match temporal disaggregation for Stata**
 
-This is the Stata implementation of the Python package quadmatch.
+`quadmatch` converts lower-frequency time-series data into higher-frequency series using a quadratic-match temporal disaggregation procedure. It supports both **sum and average aggregation constraints**, making it useful for transforming economic, financial and other time-series data.
 
-Availability
-The Stata command is published through the Statistical Software Components (SSC) archive.
+This is the Stata implementation of the [`quadmatch` Python package](https://github.com/bayolad004/quadmatch).
 
-Install the SSC version from within Stata:
+## Availability
 
+The Stata command is published through the **Statistical Software Components (SSC)** archive.
+
+### Installation from SSC
+
+Install directly within Stata:
+
+```stata
 ssc install quadmatch
 help quadmatch
+```
+
+### Installation from GitHub
+
 Alternatively, install the GitHub-hosted version:
 
+```stata
 net install quadmatch, ///
-    from("https://raw.githubusercontent.com/bayolad004/quadmatch-stata/main")
-The GitHub installation command assumes that the repository's default branch is named main.
+    from("https://raw.githubusercontent.com/bayolad004/quadmatch-STATA/main/quadmatch-stata")
+```
 
-Supported conversions
-Input frequency	Supported output frequencies
-Annual	Quarterly, monthly, weekly
-Quarterly	Monthly, weekly
-Monthly	Weekly
-Aggregation methods
-method(sum) preserves the low-frequency total across the generated high-frequency observations. This is suitable for flow variables.
-method(average) preserves the low-frequency average. This is suitable for rates, ratios and index levels.
-The default is method(sum).
+The GitHub installation command assumes that the repository's default branch is `main`.
 
-Examples
-Annual to quarterly:
+## Supported conversions
 
+| Input frequency | Supported output frequencies |
+|---|---|
+| Annual | Quarterly, monthly, weekly |
+| Quarterly | Monthly, weekly |
+| Monthly | Weekly |
+
+## Aggregation methods
+
+`quadmatch` supports two aggregation constraints:
+
+- **`method(sum)`**: Preserves the low-frequency total across the generated high-frequency observations. Suitable for flow variables such as expenditure, investment and trade flows.
+- **`method(average)`**: Preserves the low-frequency average. Suitable for rates, ratios, index levels and other variables where average preservation is appropriate.
+
+The default aggregation method is `sum`.
+
+The command also accepts `avg` and `mean` as aliases for `average`.
+
+## Examples
+
+### 1. Annual to quarterly
+
+```stata
 import excel "my_data.xlsx", firstrow clear
-quadmatch fdi gdp, datevar(year) to(quarterly) method(sum) clear
-Annual to monthly:
 
-quadmatch fdi gdp, datevar(year) to(monthly) method(average) clear
-Annual to weekly, using Sundays:
+quadmatch fdi gdp, ///
+    datevar(year) ///
+    to(quarterly) ///
+    method(sum) clear
+```
 
-quadmatch fdi gdp, datevar(year) to(weekly) weekday(SUN) clear
-Quarterly to monthly:
+### 2. Annual to monthly
 
-quadmatch x, datevar(qdate) from(quarterly) to(monthly) clear
-Monthly to weekly:
+```stata
+quadmatch fdi gdp, ///
+    datevar(year) ///
+    to(monthly) ///
+    method(average) clear
+```
 
-quadmatch x, datevar(mdate) from(monthly) to(weekly) clear
-Options
-Option	Description
-datevar(varname)	Numeric variable containing the source-period dates.
-to(frequency)	Output frequency: quarterly, monthly or weekly.
-from(frequency)	Input frequency: annual (default), quarterly or monthly.
-method(string)	Aggregation constraint: sum (default) or average. avg and mean are accepted aliases for average.
-weekday(string)	Weekday for weekly output, e.g. SUN, MON or WED.
-newdate(name)	Name of the generated date variable. Defaults to date.
-clear	Allows replacement of data in memory when Stata detects unsaved changes.
-Data requirements and notes
-Requires Stata 17 or later.
-The date variable must be numeric and correspond to the specified input frequency. Annual data should use calendar years; quarterly and monthly dates should use Stata %tq and %tm dates. Daily %td dates are also accepted and converted to the requested source frequency.
-Source periods must be consecutive, with no gaps or repeated dates.
-At least three source observations are required.
-Missing values in the series being disaggregated are not permitted.
-The command replaces the dataset in memory with the disaggregated data. Save the original data first if you need to retain it.
-Weekly output counts vary with the calendar and selected weekday.
-Author
-Muili Hamid Adebayo
+### 3. Annual to weekly, using Sundays
 
-License
-MIT License. See LICENSE.
+```stata
+quadmatch fdi gdp, ///
+    datevar(year) ///
+    to(weekly) ///
+    weekday(SUN) clear
+```
 
-Related implementation
-Python implementation: https://github.com/bayolad004/quadmatch
+### 4. Quarterly to monthly
 
-Citation and distribution
+```stata
+quadmatch x, ///
+    datevar(qdate) ///
+    from(quarterly) ///
+    to(monthly) clear
+```
+
+### 5. Monthly to weekly
+
+```stata
+quadmatch x, ///
+    datevar(mdate) ///
+    from(monthly) ///
+    to(weekly) clear
+```
+
+## Command syntax
+
+```stata
+quadmatch varlist [if] [in], ///
+    datevar(varname) ///
+    to(frequency) ///
+    [from(frequency) method(string) weekday(string) ///
+    newdate(name) clear]
+```
+
+## Options
+
+| Option | Description |
+|---|---|
+| `datevar(varname)` | Numeric variable containing the source-period dates. |
+| `to(frequency)` | Output frequency: `quarterly`, `monthly` or `weekly`. |
+| `from(frequency)` | Input frequency: `annual` (default), `quarterly` or `monthly`. |
+| `method(string)` | Aggregation constraint: `sum` (default) or `average`. `avg` and `mean` are accepted aliases. |
+| `weekday(string)` | Weekday for weekly output, e.g. `SUN`, `MON` or `WED`. |
+| `newdate(name)` | Name of the generated date variable. Defaults to `date`. |
+| `clear` | Allows replacement of data in memory when Stata detects unsaved changes. |
+
+## Data requirements and notes
+
+- Requires **Stata 17 or later**.
+- The date variable must be numeric and correspond to the specified input frequency.
+- Annual data should use calendar years.
+- Quarterly and monthly dates should use Stata `%tq` and `%tm` date formats, respectively.
+- Daily `%td` dates are also accepted and converted to the requested source frequency.
+- Source periods must be consecutive, with no gaps or repeated dates.
+- At least three source observations are required.
+- Missing values in the series being disaggregated are not permitted.
+- The command replaces the dataset in memory with the disaggregated data. Save the original data first if you need to retain it.
+- Weekly output counts vary with the calendar and selected weekday.
+
+## Citation and distribution
+
+If you use `quadmatch` in academic research, please acknowledge the software and cite the package as follows:
+
+**Muili, H. A. (2026).** *quadmatch: Quadratic-match temporal disaggregation for Stata*. Statistical Software Components (SSC), Boston College.
+
+The package is distributed through:
+
+- **SSC Archive:** Install using `ssc install quadmatch`.
+- **GitHub:** [bayolad004/quadmatch-STATA](https://github.com/bayolad004/quadmatch-STATA).
+- **Python implementation:** [bayolad004/quadmatch](https://github.com/bayolad004/quadmatch).
+
+## Download and repository statistics
+
+Repository activity and download statistics can be monitored through GitHub.
+
+To view repository traffic:
+
+1. Open the [quadmatch-STATA repository](https://github.com/bayolad004/quadmatch-STATA).
+2. Select **Insights**.
+3. Open **Traffic**.
+4. Review repository views, unique visitors, clones and unique cloners.
+
+GitHub provides aggregate statistics rather than the identities of individual visitors or downloaders. If downloadable release assets are published, GitHub also displays the number of downloads for each asset.
+
+SSC distribution is separate from GitHub. GitHub traffic statistics should not be interpreted as total SSC downloads.
+
+## Author
+
+**Muili Hamid Adebayo**  
+Independent Researcher
+
+## License
+
+MIT License. See [LICENSE](LICENSE) for details.
