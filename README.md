@@ -1,13 +1,11 @@
 # quadmatch (Stata)
-# quadmatch (Stata)
-
-[![SSC Published](https://img.shields.io/badge/SSC-Published-success)](https://ideas.repec.org/c/boc/bocode/q.html)
+[![SSC](https://img.shields.io/badge/SSC-Published-success)](https://ideas.repec.org/c/boc/bocode/)
 [![Stata](https://img.shields.io/badge/Stata-17%2B-blue)](https://www.stata.com/)
 [![Version](https://img.shields.io/badge/version-0.2.2-orange)]
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![GitHub Downloads](https://img.shields.io/github/downloads/bayolad004/quadmatch-STATA/v0.2.2/quadmatch-stata-github-ready.zip?label=Downloads&logo=github)](https://github.com/bayolad004/quadmatch-STATA/releases/tag/v0.2.2)
-[![GitHub Stars](https://img.shields.io/github/stars/bayolad004/quadmatch-STATA?style=social)](https://github.com/bayolad004/quadmatch-STATA/stargazers)
-[![GitHub Release](https://img.shields.io/github/v/release/bayolad004/quadmatch-STATA)](https://github.com/bayolad004/quadmatch-STATA/releases)
+[![Downloads](https://img.shields.io/github/downloads/bayolad004/quadmatch-STATA/v0.2.2/quadmatch-stata-github-ready.zip?label=Downloads&logo=github)](https://github.com/bayolad004/quadmatch-STATA/releases)
+[![Stars](https://img.shields.io/github/stars/bayolad004/quadmatch-STATA?style=social)](https://github.com/bayolad004/quadmatch-STATA/stargazers)
+[![Release](https://img.shields.io/github/v/release/bayolad004/quadmatch-STATA)](https://github.com/bayolad004/quadmatch-STATA/releases)
 **Quadratic-match temporal disaggregation for Stata**
 
 `quadmatch` converts lower-frequency time-series data into higher-frequency series using a quadratic-match temporal disaggregation procedure. It supports both **sum and average aggregation constraints**, making it useful for transforming economic, financial and other time-series data.
