@@ -1,5 +1,10 @@
 # quadmatch (Stata)
-
+[![SSC](https://img.shields.io/badge/SSC-Published-success)]
+(https://ideas.repec.org/c/boc/bocode/)
+[![Stata](https://img.shields.io/badge/Stata-17%2B-blue)]
+[![Version](https://img.shields.io/badge/version-0.2.2-orange)]
+[![License](https://img.shields.io/badge/license-MIT-green)]
+[![GitHub](https://img.shields.io/badge/GitHub-Repository-black?logo=github)]
 **Quadratic-match temporal disaggregation for Stata**
 
 `quadmatch` converts lower-frequency time-series data into higher-frequency series using a quadratic-match temporal disaggregation procedure. It supports both **sum and average aggregation constraints**, making it useful for transforming economic, financial and other time-series data.
