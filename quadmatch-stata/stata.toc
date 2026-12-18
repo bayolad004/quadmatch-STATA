@@ -1,0 +1,4 @@
+v 3
+d quadmatch Stata package
+d Muili Hamid Adebayo
+p quadmatch Quadratic-match temporal disaggregation

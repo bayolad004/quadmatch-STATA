@@ -1,0 +1,4 @@
+v 3
+d quadmatch: Quadratic-match temporal disaggregation for Stata
+f quadmatch.ado
+f quadmatch.sthlp
