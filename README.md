@@ -168,7 +168,7 @@ SSC distribution is separate from GitHub. GitHub traffic statistics should not b
 
 ## Author
 
-**Muili Hamid Adebayo**  
+**Hamid Adebayo Muili**  
 Independent Researcher
 
 ## License
